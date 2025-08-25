@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Welcome to DataReport</h1>
+  <p>Upload your sales data (CSV/Excel) and get instant reports & charts.</p>
+  {% if not session.get('user_id') %}
+    <a href="{{ url_for('signup') }}" class="btn btn-primary">Get Started</a>
+  {% else %}
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Go to Upload</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload Data - Data Report Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="container">
+  <div class="nav">
+    <a class="brand" href="{{ url_for('home') }}">DataReport</a>
+    <div>
+      <a class="btn btn-outline" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="card">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{category}}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h2>Upload your CSV or Excel file</h2>
+    <form method="post" enctype="multipart/form-data">
+      <input class="input" type="file" name="file" accept=".csv,.xlsx,.xls" required>
+      <button class="btn btn-primary" type="submit">Generate Report</button>
+    </form>
+    <p class="label">Expected columns (optional but recommended): <code>Date</code>, <code>Product</code>, <code>Region</code>, <code>Revenue</code>, <code>Units Sold</code></p>
+  </div>
+</body>
+</html>

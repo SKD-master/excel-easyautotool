@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form">
+  <h2>Upload Data File</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" class="input" required>
+    <button type="submit" class="btn btn-primary">Upload</button>
+  </form>
+</div>
+{% endblock %}
